@@ -6,12 +6,12 @@ function GridToWorld(gridAx, tileSize){
 	return gridAx*tileSize;
 }
 
-function DRAW__Grid(type, context, grid2Draw, tileSize, gridImage, tileImageSize = tileSize){
+function DRAW__Grid(type, context, grid2Draw, tileSize, gridImage, tileImageSize = tileSize, ground3D = false){
 	for(let i = 0; i < grid2Draw.length; i++){
 		let renderPlusY = i * tileSize;
 		for(let j = 0; j < grid2Draw[i].length; j++){
 			let renderPlusX = j * tileSize;
-			if(type !== "ground"){
+			if(type !== "ground" && type !== "items"){
 				context.drawImage(
 					gridImage, grid2Draw[i][j]*tileImageSize % gridImage.width,
 					Number.parseInt(grid2Draw[i][j]/WorldToGrid(gridImage.width, tileImageSize))* tileImageSize,
@@ -20,6 +20,21 @@ function DRAW__Grid(type, context, grid2Draw, tileSize, gridImage, tileImageSize
 					renderPlusX, renderPlusY,
 					tileSize, tileSize
 				);
+			} else if(type == "ground"){
+				context.globalAlpha = 0.5;
+				context.fillStyle = "#557"
+				context.fillRect(renderPlusX, renderPlusY - grid2Draw[i][j]*tileSize + tileSize, tileSize, grid2Draw[i][j]*tileSize);
+				context.fillStyle = '#779'
+				context.fillRect(renderPlusX, renderPlusY - grid2Draw[i][j]*tileSize, tileSize, tileSize);
+				context.globalAlpha = 1;
+				context.font = "32px arial";
+				context.beginPath();
+				context.strokeStyle = "#f9bc60";
+				context.rect(renderPlusX , renderPlusY, tileSize, tileSize);
+				context.stroke();
+				context.fillStyle = "#f9bc60";
+				context.fillText(grid2Draw[i][j], renderPlusX + tileSize*0.5, renderPlusY + tileSize*0.5);
+				
 			} else {
 				context.beginPath();
 				context.strokeStyle = "#f9bc60";
@@ -30,6 +45,24 @@ function DRAW__Grid(type, context, grid2Draw, tileSize, gridImage, tileImageSize
 			}
 		}
 	}
+}
+
+function getCanvasInputCoords(canvas, event){
+	let client_width = Math.floor(canvas.clientWidth);
+	let client_height = Math.floor(canvas.clientHeight);
+	let aspectRatio = canvas.width/client_width;
+	let aspectRatioHeight = canvas.height/client_height;
+	let boundingRect = canvas.getBoundingClientRect();
+	let canvasX = (event.clientX - boundingRect.left)*aspectRatio;
+	let canvasY = (event.clientY - boundingRect.top)*aspectRatioHeight;
+	return {
+		x: canvasX,
+		y: canvasY
+	}
+}
+
+function distancia2pontos(x1, x2, y1, y2){
+	return Math.hypot(x1 - x2, y1 - y2);
 }
 
 function calculateRelevo(map){

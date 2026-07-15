@@ -1,5 +1,6 @@
 :root{
 	--bg: #004643;
+	--bg-light: #115653;
 	--h-color: #fffffe;
 	--p-color: #abd1c6;
 	--button-bg: #f9bc60;
@@ -120,6 +121,13 @@ canvas.screen{
 	align-items: center;
 }
 
+.flex-row-responsive{
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+	align-items: center;
+}
+
 .flex-row-center {
 	display: flex;
 	flex-direction: row;
@@ -178,6 +186,34 @@ canvas.screen{
 	border-radius: .5em;
 }
 
+.map-type-toggle {
+	width: 100%;
+	background: var(--bg-light);
+	padding: .5rem;
+	border-radius: 1rem;
+	gap: .5em;
+}
+
+.map-type-toggle *{
+	width: 100%;
+	padding: .5em 1rem;
+	border-radius: .5rem;
+	color: var(--p-color);
+	font-weight: 800;
+	text-align: center;
+	transition: .5s;
+}
+
+.map-type-toggle *:hover{
+	background: var(--bg);
+}
+
+.map-type-toggle .selected{
+	background: var(--p-color);
+	color: var(--bg);
+	font-weight: 800;
+}
+
 .imagery-inputs{
 	gap: 1em;
 	padding: 1em;
@@ -188,7 +224,38 @@ canvas.screen{
 	width: 90vw;
 }
 
-.input__file_loadMap[type="file"], .input__image_tilemap{
+.chunked-commands{
+	width: 100vw;
+	position: absolute;
+	bottom: 2em;
+}
+
+.chunked-commands button{
+	background: var(--bg-light);
+	font-size: 1.5em;
+	color: var(--bg);
+	border: none;
+	padding: .5em;
+	border-radius: 3rem;
+}
+.chunked-commands button:active{
+	background: var(--p-color)
+}
+
+.chunked-commands .add-x{
+	position: absolute;
+	bottom: 0;
+	right: 2em;
+}
+
+.chunked-commands .add-y{
+	position: absolute;
+	bottom: 3em;
+	right: 2em;
+}
+
+.input__file_loadMap, .input__image_tilemap,
+.input__file_loadZip{
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -203,13 +270,15 @@ canvas.screen{
 	position: relative;
 }
 
-.input__file_loadMap[type="file"]:hover, .input__image_tilemap:hover{
+.input__file_loadMap[type="file"]:hover, .input__image_tilemap:hover, .input__image_items:hover, .input__image_furniture:hover,
+.input__file_loadZip:hover{
 	box-shadow: 0 3px 10px #0003;
 	transition: 0.3s;
 	transform: translate(0, -3px);
 }
 
-.input__file_loadMap::before, .input__image_tilemap::before{
+.input__file_loadMap::before, .input__image_tilemap::before,
+.input__file_loadZip::before{
 	content: '';
 	position: absolute;
 	top: 0;
@@ -230,6 +299,9 @@ canvas.screen{
 }
 .input__file_loadMap::before{
 	content: 'carregar mapa?';
+}
+.input__file_loadZip::before{
+	content: 'importar zip?'
 }
 
 .relative{
@@ -267,8 +339,27 @@ canvas.screen{
 .preset-limiter{
 	overflow: auto;
 	max-height: 20em;
-	width: 25em;
+	width: 50vw;
 	z-index: 3;
+}
+
+.item-list{
+	width: 10rem;
+	height: 20rem;
+	overflow: auto;
+}
+
+.item-list .list{
+	padding: 1em;
+	border-radius: 1em;
+	z-index: 5;
+	background: #000;
+}
+
+.item-list * *{
+	background: var(--button-bg);
+	width: 100%;
+	padding: 1em;
 }
 
 .camadas{
@@ -279,11 +370,12 @@ canvas.screen{
 	padding: .5em;
 	z-index: 4;
 	color: var(--button-bg);
+	left: -100%;
 }
 
 .camadas div{
 	width: 100%;
-	background: #000;
+	background: #0003;
 	height: 3em;
 	border-radius: .5em;
 	backdrop-filter: blur(5px);
@@ -295,10 +387,9 @@ canvas.screen{
 
 .camadas::before{
 	content: '';
-	
 }
 
-.selected{
+.camadas .selected{
 	border: 1px solid var(--button-bg);
 }
 
@@ -329,6 +420,8 @@ canvas.screen{
 	background: #0002;
 }
 
+
+
 .water_check{
 	gap: 1em;
 	color: var(--button-bg);
@@ -342,5 +435,12 @@ canvas.screen{
 	display: none;
 }
 
-
+@media (max-width: 30em){
+	.flex-row-responsive{
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+}
 
