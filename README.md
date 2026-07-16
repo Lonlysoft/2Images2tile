@@ -18,6 +18,32 @@ Por que eu fiz isso ao invés de usar o tiled ou qualquer outro app/software que
 
 A Resposta é bem mais simples: Eu não tenho como fazer isso no celular. O tiled não existe para celulares então exportar uma matiz se torna praticamente impossivel, sendo as únicas opições escrever manualmente ou programar o seu proprio projetinho pra automatizar as paradas.
 
+# como usar?
+
+2Images2tile
+-
+1. tenha em mãos as imagens: paleta de cor na ordem desejada, imagem do layout do mapa contendo todas as cores da paleta
+2. coloque as imagens no espaço designado
+3. escolha se a imagem é pra ser do tipo relevo, tileset de chão ou uma camada do mapa
+4. clique em criar mapa e espere até o que botão de baixar esteja visível e disponível
+5. baixe o mapa
+
+Level editor
+-
+Criar um novo mapa:
+-
+1. insira nos campos o tipo de mapa, sua altura e largura
+2. coloque a imagem dos gráficos do seu tileset e qual o tamanho de cada tile.
+3. clique em criar mapa.
+
+Carregar um mapa existente:
+-
+1. escolha se o mapa é chunked ou normal
+2. insira no campo de envio de arquivo o arquivo json ou zip respectivamente para mapas normais ou chunked
+3. coloque a imagem dos gráficos do seu tileset e qual o tamanho de cada tile.
+4. clique em criar mapa
+
+
 # Histórico
 
 Versão Grotesca pré-Magical Sewer.
@@ -70,7 +96,7 @@ versão 1.6
 
 - Criação e exclusão de layers foi implementada. alguns bugs ainda existem.
 - Foi implementado um sistema de chunks com controles dedicados podendo se mover e expandir o mapa.
-- possibilidade de importar e exportar zips
+- possibilidade de importar e exportar zips (no caso de mapas chunkados)
 - Em breve trabalharei na versão 1.7. que trará a possibilidade de implementar novas imagens de tilesets que poderão ser implementadas com tamanhos diferentes. Além disso, após os devidos testes o algoritmo de calculo de sobras será implementado no 2Image2Tile. o que trará uma nova camada de automação para o projeto
 
 Conclusão
