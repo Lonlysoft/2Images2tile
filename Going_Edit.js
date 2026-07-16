@@ -45,29 +45,6 @@ function WorldToGrid(axis, tileSize){
 	return Math.floor(axis/tileSize);
 }
 
-function drawMap(chunkId){
-	const inputNumber = document.querySelector(".input__tileSize");
-	const TILE_SIZE = Number(inputNumber.value);
-	const mapCanvas = document.querySelector("#mapCanvas");
-	const mapCtx = mapCanvas.getContext("2d");
-	mapCanvas.height = TheSystem.mapa.pieces[chunkId].grids.floor.length * TILE_SIZE;
-	mapCanvas.width = TheSystem.mapa.pieces[chunkId].grids.floor[0].length * TILE_SIZE;
-	for(let i = 0; i < TheSystem.mapa.pieces[chunkId].grids.floor.length; i++){
-		for(let j = 0; j < TheSystem.mapa.pieces[chunkId].grids.floor[i].length; j++){
-			mapCtx.drawImage(tiles,
-				TheSystem.mapa.pieces[chunkId].grids.floor[i][j]*TileSize % imagemSdw_width,
-				Number.parseInt(
-					TheSystem.mapa.pieces[chunkId].grids.floor[i][j]/WorldToGrid(imagemSdw_width, TileSize)
-				) * TileSize,
-				TileSize, TileSize,
-				j*TILE_SIZE, i*TILE_SIZE, TILE_SIZE, TILE_SIZE
-			);
-		}
-	}
-}
-
-
-
 function general(imagemSdw){
 	let corDoPixel = []
 	ctx.drawImage(imagemSdw, 0, 0, imagemSdw.width, imagemSdw.height);
@@ -102,69 +79,73 @@ function generalForGraphicPurposes(imagemSdw){
 			TheSystem.grid[i].push(fret+5);
 		}
 	}
-	for(let i = 0; i < TheSystem.grid.length; i++){
-		for(let j = 0; j < TheSystem.grid[i].length; j++){
+	setGraphicalBorders(TheSystem.grid, corDoPixel);
+	
+	//trasemos o mapa normal, aí transformamos ele em um super mapa
+	TheSystem.mapa = transformIntoChunkedMap(TheSystem.grid, map__type.value);
+}
+
+function setGraphicalBorders(grid, colorGrid){
+	for(let i = 0; i < grid.length; i++){
+		for(let j = 0; j < grid[i].length; j++){
 			let flag = [false, false, false, false];
 			if((i > 0 && j > 0) && (i < imagemSdw.height-1 && j < imagemSdw.width-1)){
-				if(corDoPixel[i - 1][j] != corDoPixel[i][j])
+				if(colorGrid[i - 1][j] != colorGrid[i][j])
 					flag[0] = true;
-				if(corDoPixel[i + 1][j] != corDoPixel[i][j])
+				if(colorGrid[i + 1][j] != colorGrid[i][j])
 					flag[1] = true;
-				if(corDoPixel[i][j - 1] != corDoPixel[i][j])
+				if(colorGrid[i][j - 1] != colorGrid[i][j])
 					flag[2] = true;
-				if(corDoPixel[i][j + 1] != corDoPixel[i][j])
+				if(colorGrid[i][j + 1] != colorGrid[i][j])
 					flag[3] = true;
 			}
 			
 			if(flag[0] && flag[1] && flag[2] && flag[3])
-				TheSystem.grid[i][j] -= imageLengthInTileSize*2+2;
+				grid[i][j] -= imageLengthInTileSize*2+2;
 			
 			else if(flag[0] && flag[1] && flag[2] && !flag[3])
-				TheSystem.grid[i][j] += imageLengthInTileSize*2 -1;
+				grid[i][j] += imageLengthInTileSize*2 -1;
 			
 			else if(flag[0] && flag[1] && flag[3] && !flag[2])
-				TheSystem.grid[i][j] += imageLengthInTileSize*2 +1;
+				grid[i][j] += imageLengthInTileSize*2 +1;
 				
 			else if(flag[2] && flag[3] && flag[0] && !flag[1])
-				TheSystem.grid[i][j] -= imageLengthInTileSize+2;
+				grid[i][j] -= imageLengthInTileSize+2;
 				
 			else if(flag[2] && flag[3] && flag[1] && !flag[0])
-				TheSystem.grid[i][j] += imageLengthInTileSize+2;
+				grid[i][j] += imageLengthInTileSize+2;
 			
 			else if(flag[0] && flag[1] && !flag[2] && !flag[3])
-				TheSystem.grid[i][j] += imageLengthInTileSize*2;
+				grid[i][j] += imageLengthInTileSize*2;
 				
 			else if(flag[0] && flag[2] && !flag[1] && !flag[3])
-				TheSystem.grid[i][j] -= imageLengthInTileSize+1;
+				grid[i][j] -= imageLengthInTileSize+1;
 				
 			else if(flag[0] && flag[3] && !flag[1] && !flag[2])
-				TheSystem.grid[i][j] -= imageLengthInTileSize-1;
+				grid[i][j] -= imageLengthInTileSize-1;
 				
 			else if(flag[1] && flag[2] && !flag[0] && !flag[3])
-				TheSystem.grid[i][j] += imageLengthInTileSize-1;
+				grid[i][j] += imageLengthInTileSize-1;
 				
 			else if(flag[1] && flag[3] && !flag[0] && !flag[2])
-				TheSystem.grid[i][j] += imageLengthInTileSize+1;
+				grid[i][j] += imageLengthInTileSize+1;
 				
 			else if(flag[2] && flag[3] && !flag[1] && !flag[0])
-				TheSystem.grid[i][j] += 2;
+				grid[i][j] += 2;
 			
 			else if(flag[0] && !flag[1] && !flag[2] && !flag[3])
-				TheSystem.grid[i][j] -= imageLengthInTileSize;
+				grid[i][j] -= imageLengthInTileSize;
 				
 			else if(flag[1] && !flag[0] && !flag[2] && !flag[3])
-				TheSystem.grid[i][j] += imageLengthInTileSize;
+				grid[i][j] += imageLengthInTileSize;
 				
 			else if(flag[2] && !flag[0] && !flag[1] && !flag[3])
-				TheSystem.grid[i][j]--;
+				grid[i][j]--;
 				
 			else if(flag[3] && !flag[0] && !flag[1] && !flag[2])
-				TheSystem.grid[i][j]++;
-			
+				grid[i][j]++;
 		}
 	}
-	//trasemos o mapa normal, aí transformamos ele em um super mapa
-	TheSystem.mapa = transformIntoChunkedMap(TheSystem.grid, map__type.value);
 }
 
 let image;
