@@ -343,6 +343,31 @@ canvas.screen{
 	z-index: 3;
 }
 
+.tilemap-zoom-controls{
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: .4em;
+	background: var(--bg);
+	color: var(--p-color);
+}
+
+.tilemap-zoom-controls button{
+	min-width: 2em;
+	padding: .25em .5em;
+	border: 1px solid var(--button-bg);
+	border-radius: .4em;
+	background: var(--bg-light);
+	color: var(--button-bg);
+	font-size: 1em;
+	cursor: pointer;
+}
+
+.tilemap-zoom-controls output{
+	min-width: 4em;
+	text-align: center;
+}
+
 .item-list{
 	width: 10rem;
 	height: 20rem;
