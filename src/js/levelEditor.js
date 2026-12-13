@@ -248,6 +248,13 @@ const Editor = {
 	layers: {},
 	canvasOverlay: document.querySelector(".multi-canvas"),
 	tilePreset: document.querySelector(".tilemapAssets"),
+	tilePresetZoom: 1,
+	tilePresetZoomLevel: document.querySelector("#tilemap-zoom-level"),
+	updateTilePresetZoom(zoom){
+		this.tilePresetZoom = Math.min(4, Math.max(0.5, zoom));
+		this.tilePreset.style.width = `${this.tilePresetZoom * 100}%`;
+		this.tilePresetZoomLevel.textContent = `${Math.round(this.tilePresetZoom * 100)}%`;
+	},
 	reliefPreset: {
 		DOM: document.querySelector(".relevoInput"),
 		plus: document.querySelector("#btn-plus"),
@@ -413,6 +420,23 @@ const Editor = {
 		this.tilePreset.width = tiles.width;
 		this.tilePreset.height = tiles.height;
 		this.tilePreset.ctx.drawImage(tiles, 0, 0, tiles.width, tiles.height);
+		this.updateTilePresetZoom(this.tilePresetZoom);
+		if(!this.tilePreset.dataset.zoomControlsInitialized){
+			document.querySelector("#tilemap-zoom-out").addEventListener("click", ()=>{
+				this.updateTilePresetZoom(this.tilePresetZoom - 0.25);
+			});
+			document.querySelector("#tilemap-zoom-in").addEventListener("click", ()=>{
+				this.updateTilePresetZoom(this.tilePresetZoom + 0.25);
+			});
+			this.tilePreset.addEventListener("wheel", (e)=>{
+				const zoom = this.tilePresetZoom + (e.deltaY < 0 ? 0.25 : -0.25);
+				if(zoom >= 0.5 && zoom <= 4){
+					e.preventDefault();
+					this.updateTilePresetZoom(zoom);
+				}
+			}, {passive: false});
+			this.tilePreset.dataset.zoomControlsInitialized = "true";
+		}
 		this.reliefPreset.init();
 		this.toolbar.init();
 		this.layerFront.init();
